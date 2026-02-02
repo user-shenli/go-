@@ -1,0 +1,42 @@
+# 任务调度平台配置文件
+
+server:
+  port: 8080
+  mode: debug  # debug, release
+
+mysql:
+  host: localhost
+  port: 3306
+  user: root
+  password: root
+  database: task_scheduler
+  max_open_conns: 100
+  max_idle_conns: 10
+  conn_max_lifetime: 3600  # 秒
+
+redis:
+  host: localhost
+  port: 6379
+  password: ""
+  db: 0
+  pool_size: 100
+
+scheduler:
+  scan_interval: 10  # 扫描任务间隔(秒)
+  heartbeat_interval: 5  # 心跳间隔(秒)
+  heartbeat_timeout: 15  # 心跳超时(秒)
+  leader_election_interval: 10  # Leader选举间隔(秒)
+  lock_expire_time: 30  # 分布式锁过期时间(秒)
+
+worker:
+  pool_size: 100  # Worker池大小
+  queue_size: 1000  # 任务队列大小
+
+retry:
+  initial_interval: 1  # 初始重试间隔(秒)
+  max_interval: 300  # 最大重试间隔(秒)
+  multiplier: 2.0  # 退避倍数
+
+log:
+  level: info  # debug, info, warn, error
+  file: logs/scheduler.log
