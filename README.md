@@ -424,3 +424,31 @@ Task Scheduler Team
 ---
 
 ⭐ 如果这个项目对你有帮助，请给个 Star！
+
+
+## Swagger + Apifox 集成
+
+本项目已集成 Swagger 自动文档生成和 Apifox 同步功能！
+
+### 快速开始
+
+```bash
+# 生成 Swagger 文档
+make swagger
+
+# 查看文档
+go run cmd/server/main.go
+# 访问 http://localhost:8080/swagger/index.html
+
+# 上传到 Apifox（首次需配置）
+make apifox
+```
+
+### 详细说明
+
+- 📖 [快速上手教程](./QUICKSTART_SWAGGER.md)
+- 📚 [完整使用指南](./SWAGGER_APIFOX_GUIDE.md)
+- 🔧 [使用说明](./使用说明-Swagger自动更新.md)
+- 🧪 快速测试: 运行 `测试swagger.bat`
+
+

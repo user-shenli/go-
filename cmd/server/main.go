@@ -68,6 +68,12 @@ func main() {
 	// 创建 API 处理器
 	handler := api.NewHandler(repo.TaskRepository, dagManager)
 
+	// 保存 router 到 context，用于自动导出
+	router.Use(func(c *gin.Context) {
+		c.Set("router", router)
+		c.Next()
+	})
+
 	// 首页欢迎页面
 	router.GET("/", func(c *gin.Context) {
 		c.JSON(200, gin.H{
@@ -93,8 +99,8 @@ func main() {
 		// 健康检查
 		v1.GET("/health", handler.HealthCheck)
 
-		// API 文档
-		v1.GET("/docs/openapi", handler.GetOpenAPISpec)
+		// API 文档（自动生成，无需注释）
+		v1.GET("/docs/openapi", handler.ExportAPIDocs)
 
 		// 任务管理
 		v1.POST("/tasks", handler.CreateTask)

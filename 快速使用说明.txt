@@ -1,0 +1,50 @@
+===========================================
+自动同步到 Apifox - 快速使用说明
+===========================================
+
+【重要】请在 CMD 中运行，不要在 PowerShell 中运行！
+
+步骤 1: 打开 CMD
+- 按 Win + R
+- 输入 cmd 回车
+
+步骤 2: 进入项目目录
+cd /d D:\graduate_from school\task-scheduler
+
+步骤 3: 启动服务（保持运行）
+go run cmd/server/main.go
+
+步骤 4: 新开一个 CMD 窗口，运行同步脚本
+cd /d D:\graduate_from school\task-scheduler
+export-to-apifox.bat
+
+首次使用会提示输入：
+- Apifox Project ID
+- Apifox API Token
+
+获取方法：
+1. 登录 https://app.apifox.com
+2. 打开项目 -> 项目设置 -> 项目概览 -> 复制项目 ID
+3. 自动化 -> API Token -> 创建 Token
+
+---
+
+如果在 PowerShell 中运行：
+.\测试导出.ps1
+.\scripts\auto-export-apifox.ps1
+
+（首次可能需要：Set-ExecutionPolicy RemoteSigned -Scope CurrentUser）
+
+---
+
+常见问题：
+Q: 乱码或命令错误？
+A: 请使用 CMD 而不是 PowerShell
+
+Q: 服务未运行？
+A: 先运行 go run cmd/server/main.go
+
+Q: 上传失败？
+A: 检查 Apifox 配置是否正确，或手动导入 api-export.json
+
+===========================================

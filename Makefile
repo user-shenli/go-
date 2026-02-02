@@ -63,3 +63,8 @@ run-multi:
 	@go run cmd/server/main.go & \
 	go run cmd/server/main.go & \
 	go run cmd/server/main.go
+
+# 自动导出并上传到 Apifox（无需注释）
+export-apifox:
+	@echo "Auto-exporting API to Apifox..."
+	@bash scripts/auto-export-apifox.sh || scripts\auto-export-apifox.bat

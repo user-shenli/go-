@@ -38,3 +38,6 @@ logs/
 # Temp files
 tmp/
 temp/
+
+# Apifox 配置（包含敏感信息）
+.apifox.config
