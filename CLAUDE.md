@@ -194,6 +194,14 @@ All goroutines use context for graceful shutdown:
 
 ## Common Modifications
 
+### Adding New API Endpoint
+1. Add handler function in `internal/api/handler.go`
+2. Register route in `cmd/server/main.go` → `v1` router group
+3. Restart service - API is auto-documented at `/api/v1/docs/openapi`
+4. Run export script to sync to Apifox (optional)
+
+**No Swagger annotations needed** - the system auto-generates documentation from routes
+
 ### Adding New Task Type
 1. Add constant in `internal/model/task.go` (e.g., `TaskTypeWebhook`)
 2. Implement execution logic in `internal/executor/executor.go` → `doExecute()` switch case
@@ -228,6 +236,7 @@ retry:
 All endpoints under `/api/v1`:
 - `GET /health` - Health check
 - `POST /tasks` - Create task
+- `GET /tasks` - List tasks
 - `GET /tasks/:id` - Get task details
 - `DELETE /tasks/:id` - Delete task
 - `POST /tasks/:id/pause` - Pause task
@@ -235,6 +244,7 @@ All endpoints under `/api/v1`:
 - `GET /tasks/:id/logs` - Get execution logs
 - `POST /dependencies` - Add DAG dependency
 - `GET /statistics` - System statistics
+- `GET /docs/openapi` - Auto-generated OpenAPI spec (no annotations needed)
 
 **Testing with curl:**
 ```bash
@@ -254,6 +264,27 @@ curl http://localhost:8080/api/v1/statistics
 ```
 
 **Import `postman_collection.json` into Postman/Apifox for full API testing.**
+
+### Auto-Export to Apifox (Zero Configuration)
+
+The system auto-generates API documentation without requiring Swagger annotations. Simply write code and export:
+
+```bash
+# Generate and export API docs (Windows)
+生成API文档.bat
+
+# Or use the complete export script
+export-to-apifox.bat  # Windows
+./scripts/auto-export-apifox.sh  # Linux/Mac
+```
+
+**How it works:**
+1. Service analyzes all registered Gin routes at runtime
+2. Auto-infers API descriptions, tags, and parameters from route patterns
+3. Generates OpenAPI 3.0 spec at `/api/v1/docs/openapi`
+4. Export script fetches and uploads to Apifox (or saves for manual import)
+
+**Key file:** `internal/api/auto_export.go` - Contains route extraction and OpenAPI generation logic
 
 ## Troubleshooting
 
