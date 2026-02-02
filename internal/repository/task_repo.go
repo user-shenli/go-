@@ -164,6 +164,33 @@ func (r *TaskRepository) SetLeader(ctx context.Context, nodeID string) error {
 	})
 }
 
+// ListTasks 获取任务列表（支持分页和筛选）
+func (r *TaskRepository) ListTasks(ctx context.Context, status string, page, pageSize int) ([]*model.Task, int64, error) {
+	var tasks []*model.Task
+	var total int64
+
+	query := r.db.WithContext(ctx).Model(&model.Task{})
+
+	// 按状态筛选
+	if status != "" {
+		query = query.Where("status = ?", status)
+	}
+
+	// 获取总数
+	if err := query.Count(&total).Error; err != nil {
+		return nil, 0, err
+	}
+
+	// 分页查询
+	offset := (page - 1) * pageSize
+	err := query.Order("created_at DESC").
+		Limit(pageSize).
+		Offset(offset).
+		Find(&tasks).Error
+
+	return tasks, total, err
+}
+
 // GetTaskStatistics 获取任务统计信息
 func (r *TaskRepository) GetTaskStatistics(ctx context.Context, startTime, endTime time.Time) (map[string]interface{}, error) {
 	var result struct {

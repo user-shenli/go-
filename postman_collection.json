@@ -89,7 +89,68 @@
       }
     },
     {
-      "name": "查询任务",
+      "name": "获取任务列表",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/tasks?page=1&page_size=20",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "tasks"],
+          "query": [
+            {
+              "key": "page",
+              "value": "1",
+              "description": "页码，默认 1"
+            },
+            {
+              "key": "page_size",
+              "value": "20",
+              "description": "每页数量，默认 20，最大 100"
+            },
+            {
+              "key": "status",
+              "value": "",
+              "description": "任务状态筛选：pending/running/completed/failed/paused",
+              "disabled": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "获取任务列表（按状态筛选）",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/tasks?status=pending&page=1&page_size=20",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "tasks"],
+          "query": [
+            {
+              "key": "status",
+              "value": "pending",
+              "description": "筛选待执行的任务"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "page_size",
+              "value": "20"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "查询单个任务",
       "request": {
         "method": "GET",
         "header": [],

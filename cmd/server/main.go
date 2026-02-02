@@ -78,7 +78,9 @@ func main() {
 			"api_docs": "请访问 /api/v1/ 路径下的接口",
 			"endpoints": gin.H{
 				"health":      "GET /api/v1/health",
+				"api_docs":    "GET /api/v1/docs/openapi (OpenAPI 规范文档)",
 				"create_task": "POST /api/v1/tasks",
+				"list_tasks":  "GET /api/v1/tasks",
 				"get_task":    "GET /api/v1/tasks/:id",
 				"statistics":  "GET /api/v1/statistics",
 			},
@@ -91,8 +93,12 @@ func main() {
 		// 健康检查
 		v1.GET("/health", handler.HealthCheck)
 
+		// API 文档
+		v1.GET("/docs/openapi", handler.GetOpenAPISpec)
+
 		// 任务管理
 		v1.POST("/tasks", handler.CreateTask)
+		v1.GET("/tasks", handler.ListTasks)
 		v1.GET("/tasks/:id", handler.GetTask)
 		v1.DELETE("/tasks/:id", handler.DeleteTask)
 		v1.POST("/tasks/:id/pause", handler.PauseTask)
